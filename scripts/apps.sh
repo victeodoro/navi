@@ -146,6 +146,11 @@ main() {
   local app
 
   install_list packages/apps.txt
+  # Firefox defaults for every profile, no account needed: DuckDuckGo, no password
+  # saving or translation offers, telemetry/sponsored stuff off, strict tracking
+  # protection, HTTPS-only, and the extensions installed by themselves.
+  sudo install -D -m 644 system/usr/lib/firefox-esr/distribution/policies.json \
+    /usr/lib/firefox-esr/distribution/policies.json
   for app in "${ALL_APPS[@]}"; do echo "==> $app"; "app_$app"; done
 
   case "$profile" in

@@ -39,6 +39,7 @@ Debian apps are listed in packages/apps.txt; everything else has a recipe in scr
 - App sources, in order of preference: Debian apt > the vendor's signed apt repo (WARP, gcloud, VS Code, Proton VPN) > Flathub (Spotify, Teams, Slack, Obsidian, Postman) > the vendor's installer (Proton Pass, Heroku, Claude Code, omp, Burp). Self-updating apps install per-user so their updater can write to its own folder.
 - Install scripts: install.sh is the entry point; it runs scripts/system.sh (packages, dotfiles, themes, system files), scripts/apps.sh (apps) and scripts/desktop.sh (XFCE settings; needs the session, so on a fresh install it runs on the first login).
 - Logins (Proton, Slack, VS Code...) live in gnome-keyring, unlocked at login.
+- Firefox: set by a policies file (system/usr/lib/firefox-esr/distribution/policies.json): DuckDuckGo, no password saving (Proton Pass does that) or translation offers, telemetry and sponsored content off, strict tracking protection, HTTPS-only. Installs Proton Pass, Proton VPN, Ghostery, ColorZilla and Video Speed Controller. Firefox Sync still works.
 - Icons: Colloid, plain "Colloid-Orange-Gruvbox" variant (light app icons, light tray icons for the dark bar). Only the menu and power buttons are custom SVGs (icons/).
 - Touchpad: tap to click, set for every touchpad in system/etc/X11/xorg.conf.d.
 - Screen: never blanks, dims or turns off by itself. Lock: only on demand (Super+L or the power menu), via light-locker, which shows the login screen.
