@@ -56,5 +56,7 @@ Personal, not scripted:
 - Alacritty has no scrollbar on purpose. Scroll with two fingers, the mouse wheel, or Shift+PageUp/PageDown.
 - Synthetic clicks (XTest) and screenshots of open menus are blocked in Claude sessions, so tray-menu bugs have to be described by the user.
 
+- Slack couldn't open links or files outside Downloads, its file picker behaved oddly, and Obsidian couldn't delete files. The cause: xdg-desktop-portal and xdg-desktop-portal-gtk were missing, because `--no-install-recommends` dropped them from flatpak. Flatpak apps open links, pick files and move things to the trash through the portal, so without it those actions fail. (In the user journal: "org.freedesktop.impl.portal.PermissionStore was not provided".)
+
 ## Credits
 - Wallpaper `wallpapers/lain.png`: by patrika (https://alphacoders.com/users/profile/227699/patrika). Redistributed with attribution, as permitted by the author. Download link: https://wall.alphacoders.com/big.php?i=1371077

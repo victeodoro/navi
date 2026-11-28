@@ -13,7 +13,7 @@
 # vendor's own installer. Apps that update themselves install per-user, so
 # their updater can write to its own folder.
 
-ALL_APPS=(obsidian postman omp burp proton)
+ALL_APPS=(obsidian postman omp burp proton subfinder)
 PERSONAL_APPS=(spotify)
 # "id|description" for the --work menu, in menu order
 WORK_APPS=(
@@ -47,6 +47,20 @@ app_burp() {  # Burp Suite Community: PortSwigger's installer (bundles its own J
     printf '[Desktop Entry]\nType=Application\nName=Burp Suite Community\nExec=%s\nIcon=applications-internet\nCategories=Network;Security;\n' \
       "$dir/BurpSuiteCommunity" > "$HOME/.local/share/applications/burpsuite-community.desktop"
   fi
+}
+
+app_subfinder() {  # ProjectDiscovery's subdomain finder; not in Debian. Pinned + checksum-verified.
+  local SUBFINDER_VERSION="2.17.0"
+  local SUBFINDER_SHA256="a39c3e5c7a26ef3c430915c4d6cbf7716a00f26769a75e9405aba796142eba37"
+  local tmp
+  if [[ "$("$HOME/.local/bin/subfinder" -version 2>&1)" == *"v$SUBFINDER_VERSION"* ]]; then return 0; fi
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/subfinder.zip" \
+    "https://github.com/projectdiscovery/subfinder/releases/download/v$SUBFINDER_VERSION/subfinder_${SUBFINDER_VERSION}_linux_amd64.zip"
+  echo "$SUBFINDER_SHA256  $tmp/subfinder.zip" | sha256sum --check --quiet -
+  unzip -q -o "$tmp/subfinder.zip" subfinder -d "$tmp"
+  install -D -m 755 "$tmp/subfinder" "$HOME/.local/bin/subfinder"
+  rm -rf "$tmp"
 }
 
 # ---------- personal ----------

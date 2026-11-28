@@ -16,7 +16,7 @@ Re-running `./install.sh` (also from inside the desktop) is safe: installed apps
 ## Apps
 | Group | Apps | When |
 |---|---|---|
-| all | Firefox ESR, Chromium, Obsidian, Postman, omp, Burp Suite Community, Proton VPN, Proton Pass, nmap, aircrack-ng, micro, zathura, Ristretto, btop/bat/fzf/ripgrep/fd | always |
+| all | Firefox ESR, Chromium, Obsidian, Postman, omp, Burp Suite Community, Proton VPN, Proton Pass, subfinder, nmap, whois, openvpn, aircrack-ng, micro, zathura, Ristretto, btop/bat/fzf/ripgrep/fd | always |
 | personal | Spotify | without `--work` |
 | work | Teams (teams-for-linux), Slack, LibreOffice, Cloudflare WARP, Heroku CLI, gcloud, Claude Code, VS Code | `--work`, each one picked in the menu |
 

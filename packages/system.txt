@@ -33,3 +33,5 @@ libpam-gnome-keyring          # unlocks the keyring with your login password
 
 # App sandbox, used for Spotify
 flatpak
+xdg-desktop-portal            # lets Flatpak apps (Slack, Obsidian...) open links, pick files, use the trash
+xdg-desktop-portal-gtk        # the portal's GTK backend: the normal file picker

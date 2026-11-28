@@ -31,3 +31,6 @@ jq
 aircrack-ng                   # Wi-Fi auditing (airmon-ng, airodump-ng, aireplay-ng)
 ieee-data                     # vendor names for MAC addresses in airodump-ng
 nmap                          # network scanner
+whois                         # domain/IP registration lookups
+openvpn                       # VPN client for .ovpn configs (labs, CTFs, client VPNs)
+network-manager-openvpn-gnome # import .ovpn files from the network menu
