@@ -60,5 +60,7 @@ Personal, not scripted:
 
 - Firefox is configured with a policies file (`system/usr/lib/firefox-esr/distribution/policies.json`), which Firefox reads from its install folder for every profile. Check it in `about:policies`. To add an extension, look up its ID with `curl -s https://addons.mozilla.org/api/v5/addons/addon/<slug>/ | jq -r .guid` and add it under ExtensionSettings. Firefox validates against `modules/policies/policies-schema.json` inside `/usr/lib/firefox-esr/browser/omni.ja`, and an unknown name makes about:policies show an error.
 
+- VMs: if a "default" storage pool already exists (virt-manager creates one at /var/lib/libvirt/images the first time it runs), apps.sh leaves it alone. To move it to /home/vms: `virsh pool-destroy default && virsh pool-undefine default`, then re-run ./install.sh. ISOs kept in ~/Downloads can trigger a "search permissions" warning in virt-manager, so keep ISOs in /home/vms. The libvirt group only takes effect after logging out and back in.
+
 ## Credits
 - Wallpaper `wallpapers/lain.png`: by patrika (https://alphacoders.com/users/profile/227699/patrika). Redistributed with attribution, as permitted by the author. Download link: https://wall.alphacoders.com/big.php?i=1371077

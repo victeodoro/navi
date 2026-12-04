@@ -13,7 +13,7 @@
 # vendor's own installer. Apps that update themselves install per-user, so
 # their updater can write to its own folder.
 
-ALL_APPS=(obsidian postman omp burp proton subfinder)
+ALL_APPS=(obsidian postman omp burp proton subfinder vms)
 PERSONAL_APPS=(spotify)
 # "id|description" for the --work menu, in menu order
 WORK_APPS=(
@@ -61,6 +61,28 @@ app_subfinder() {  # ProjectDiscovery's subdomain finder; not in Debian. Pinned 
   unzip -q -o "$tmp/subfinder.zip" subfinder -d "$tmp"
   install -D -m 755 "$tmp/subfinder" "$HOME/.local/bin/subfinder"
   rm -rf "$tmp"
+}
+
+app_vms() {
+  # Virtual machines: KVM (in the kernel) runs them at native speed, QEMU emulates
+  # the hardware, libvirt manages them, virt-manager is the window you use.
+  apt_install qemu-system-x86 qemu-utils qemu-system-modules-spice \
+    libvirt-daemon-system libvirt-clients \
+    virt-manager gir1.2-spiceclientgtk-3.0 gir1.2-spiceclientglib-2.0 \
+    ovmf swtpm swtpm-tools          # UEFI firmware + virtual TPM (Windows 11 guests)
+  # Manage system VMs without sudo (takes effect at the next login)
+  sudo usermod -aG libvirt,kvm "$USER"
+  # VM disks and ISOs live on /home: the root partition is small, and libvirt's
+  # default (/var/lib/libvirt/images) would fill it. The libvirt group can write here.
+  sudo install -d -m 2775 -o root -g libvirt /home/vms
+  if ! sudo virsh -c qemu:///system pool-info default >/dev/null 2>&1; then
+    sudo virsh -c qemu:///system pool-define-as default dir --target /home/vms
+    sudo virsh -c qemu:///system pool-autostart default
+    sudo virsh -c qemu:///system pool-start default
+  fi
+  # NAT network (virbr0): VMs reach the internet and the host, start with the host
+  sudo virsh -c qemu:///system net-autostart default
+  sudo virsh -c qemu:///system net-start default 2>/dev/null || true   # fails if already running
 }
 
 # ---------- personal ----------

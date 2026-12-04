@@ -5,6 +5,9 @@
 typeset -U path                              # no duplicate entries
 path=("$HOME/.local/bin" $path)
 
+# virsh and friends talk to the system VMs (the ones virt-manager shows), not a per-user session
+export LIBVIRT_DEFAULT_URI=qemu:///system
+
 # --- History ---
 HISTFILE=~/.zsh_history
 HISTSIZE=50000
